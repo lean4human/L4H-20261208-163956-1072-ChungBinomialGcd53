@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound is weak at n and the exponent starts at one. In this conjecture r ≥ 6 so n ≥ 66.",
+      "clause": "maximal-prime-power",
+      "conclusion": "P equals the largest prime power at most n, so n − P is the stated threshold b(n).",
+      "definitions": "P = p^e records the prime power together with its base and exponent. Numerical maximality gives a unique P, and prime factorization gives a unique base and exponent.",
+      "dependencies": "Chung §1 p. 2 and the pinned upstream MaxPrimePower and max_exists. The frozen target imports Mathlib.",
+      "hypotheses": "The predicate requires primality, a positive exponent, and P ≤ n as stated on p. 2.",
+      "nonvacuity": "There is a candidate 2^r ≤ n for each allowed r. The finite nonempty set of eligible powers has a maximum. The fixed max_exists lemma independently supplies the antecedent.",
+      "quantifiers": "For each row, the target ranges over each triple P, p, e satisfying the predicate. Its maximality clause ranges over every prime base q and positive natural exponent f with q^f ≤ n.",
+      "scope_and_credit": "Chung defines the band and credits Granville via Soulé for its threshold. TrureTuring provides the corresponding Lean definitions and existence lemma.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The filter excludes both endpoints. The finset gcd of an empty family is zero under the frozen convention.",
+      "clause": "strict-central-coprime-band",
+      "conclusion": "The image finset represents the set of coefficient values B₁(n). Repeated values have no effect on the gcd.",
+      "definitions": "Since P ≤ n, b(n) = n − P and n − b(n) = P. Nat.Coprime expresses gcd(n,k) = 1 and Nat.choose n maps indices to their coefficients.",
+      "dependencies": "Chung §1 pp. 2–3, Mathlib Nat.choose, Nat.Coprime, Finset.image and Finset.gcd. The pinned B1 is definitionally equal to chungB1.",
+      "hypotheses": "Both central interval bounds are strict, and the coprimality is between n and k.",
+      "nonvacuity": "Chung’s Lemma 1.1 provides an admissible k for n ≥ 2 and n ≠ 6. Here every row has n ≥ 66.",
+      "quantifiers": "Finite enumeration of all k from 0 to n supplies every index that can meet the open interval of the integer-indexed source.",
+      "scope_and_credit": "The coprime central family on p. 3 is the family used by Chung in Conjecture 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r = 0 is excluded. The first admissible exponent is six.",
+      "clause": "positive-multiples-of-six",
+      "conclusion": "The equality is asserted for every such row, including beyond the numerically checked exponents.",
+      "definitions": "The row is exactly n = 2^r + 2. The Lean divisibility condition is equivalent to the published congruence.",
+      "dependencies": "Chung §5 p. 11 and the note after Theorem 4.5 on p. 10.",
+      "hypotheses": "0 < r and 6 ∣ r reproduce the two conditions in the conjecture.",
+      "nonvacuity": "r = 6 gives n = 66 and P = 64. A direct computation gives gcd B₁(66) = 264.",
+      "quantifiers": "The universal r ranges over positive multiples of six, with n computed from r.",
+      "scope_and_credit": "This quantifier is Chung’s Conjecture 5.3. Conjecture 5.2 ranges over odd rows and the infinitude question excludes every row of the form 2^s + 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For all admissible r, Theorem 4.5 applies with p = 2, P = 2^r and ν₃(n) = 1. The strict band is 2 < k < 2^r.",
+      "clause": "exact-gcd",
+      "conclusion": "The exact equality demands δ = 0 in the written formula (2^(r+2) + 8) · 3^δ of Theorem 4.5(i).",
+      "definitions": "Finset.gcd id computes the gcd of the stored coefficient values. The right side is 4n for n = 2^r + 2.",
+      "dependencies": "The definition of gcd uses Mathlib. Theorem 4.5(i) and Kummer’s theorem explain the equivalent existence of an admissible index with 3-adic valuation one.",
+      "hypotheses": "Only the exponent and maximal prime-power premises above enter the formal equality. The paper’s ternary criterion is equivalent background.",
+      "nonvacuity": "For r = 6, k = 29 satisfies the coprimality and ternary witness conditions. The paper reports a finite search through r = 6000.",
+      "quantifiers": "The equality applies to every allowed r and every maximal triple for its row.",
+      "scope_and_credit": "Chan-Liang Chung states the equality, derives the reduction and reports the finite search. The fixed TrureTuring results concern the two distinct neighboring problems.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be767cd5bc98d071e94310a68ecb6e467c3ff4c8bbfad73d011e12f58e0a005b",
+  "repository": "lean4human/L4H-20261208-163956-1072-ChungBinomialGcd53",
+  "reviewer_operation": "site-review-6h37M6uQCo8tofWcEMN6ekHXc4kiHK4moZrNr5ByTok",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper gives a single exact equality in Conjecture 5.3 with one exponent quantifier, positivity and divisibility by six. The target retains that quantifier, the row formula, the exact equality, and the full definitions of the maximum and coefficient set. The source and Lean index domains agree by the strict central-band inequalities. The published translation’s valuation reformulation follows because 2^r ≡ 1 mod 9 and n = 9M + 3. For coprime k there is one units borrow, and avoiding subsequent borrows requires k mod 9 to be 1 or 2 and the remaining ternary digits to be bounded by those of M. Theorem 4.5(i) turns the existence of such a central coprime witness into precisely the stated gcd equality.",
+  "source_digest": "6ec5efe9cf66acb363e7487700f2d8fe71cc7e7fb90846b7d8837d9519b7c5ae",
+  "target_id": "proposition"
+}

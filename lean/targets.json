@@ -24,6 +24,30 @@
           "value": "定理 4.5(i) 确定了这些行的最大公因数在其他素数处的指数。猜想询问剩下的 $3$ 的指数是否总是等于 $\\nu_3(n)=1$。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent must be positive. Both index endpoints are excluded. The empty gcd convention is zero.",
+        "correspondence": {
+          "conclusion": "The gcd of B₁(2^r+2) is exactly 2^(r+2)+8.",
+          "correspondence": "Under the maximality hypothesis, n − (n − P) = P and the eligible integers lie in 0 ≤ k ≤ n. Nat.Coprime gives gcd(n,k)=1, and taking the image then the gcd realizes the source set and its gcd.",
+          "definitions": "Section 1 pp. 2–3 defines the largest prime power, the strict central band, and B₁(n).",
+          "hypotheses": "A positive integer exponent divisible by six determines the row. Every maximal prime-power triple for that row yields the same P.",
+          "reviewer": "site-review-6h37M6uQCo8tofWcEMN6ekHXc4kiHK4moZrNr5ByTok",
+          "scope": "The whole exponent family of Conjecture 5.3. The ternary condition and finite computation are research context.",
+          "source_statement": "Chan-Liang Chung, arXiv:2612.11603v1 §5 p. 11, Conjecture 5.3."
+        },
+        "dependencies": "Mathlib supplies finite sets and arithmetic. The fixed upstream definitions match by definitional equality. Theorem 4.5(i) and Kummer’s theorem supply the written reduction.",
+        "domains": "The natural numbers realize the positive integer exponents, prime powers, bounded indices and nonnegative binomial coefficients of the source.",
+        "evidence": {
+          "audit_sha256": "79a594bf26c7a36646ccb8e435705f8cd43b03ab0ba25b98bd106e9bc5ba225b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be767cd5bc98d071e94310a68ecb6e467c3ff4c8bbfad73d011e12f58e0a005b"
+        },
+        "nonvacuity": "Every permitted n is at least 66 and admits a largest prime power and a central coprime index. The first row has gcd 264.",
+        "preparer": "site-publication-9932c2006fda09aa54775a25ab3df548b8e06b4b",
+        "reviewer": "site-review-6h37M6uQCo8tofWcEMN6ekHXc4kiHK4moZrNr5ByTok",
+        "source_sha256": "6ec5efe9cf66acb363e7487700f2d8fe71cc7e7fb90846b7d8837d9519b7c5ae",
+        "target_digest": "dc4d915d046049ee2bf179f9cf99f6bcabe487db274fb6df8e7128c33afa790c"
+      },
       "source": {
         "authors": [
           "Chan-Liang Chung"
@@ -34,7 +58,7 @@
         "revision": "9932c2006fda09aa54775a25ab3df548b8e06b4b",
         "sha256": "6ec5efe9cf66acb363e7487700f2d8fe71cc7e7fb90846b7d8837d9519b7c5ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dc4d915d046049ee2bf179f9cf99f6bcabe487db274fb6df8e7128c33afa790c"
     }
   }
