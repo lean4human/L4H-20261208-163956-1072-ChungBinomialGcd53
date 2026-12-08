@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "maximality of $P=p^e$ means that $p$ is prime, $e\\ge1$, $P\\le n$, and $q^f\\le P$ for all primes $q$ and integers $f\\ge1$ with $q^f\\le n$",
+      "id": "maximal-prime-power",
+      "lean_fragment": "p.Prime ∧ 0 < e ∧ P = p ^ e ∧ P ≤ n ∧\n    ∀ q f : ℕ, q.Prime → 0 < f → q ^ f ≤ n → q ^ f ≤ P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ b(n)<k<n-b(n),\\ \\gcd(n,k)=1\\right\\}.",
+      "id": "strict-central-coprime-band",
+      "lean_fragment": "((Finset.range (n + 1)).filter fun k =>\n    n - P < k ∧ k < P ∧ n.Coprime k).image (Nat.choose n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $r$ divisible by $6$, the conjecture asserts",
+      "id": "positive-multiples-of-six",
+      "lean_fragment": "∀ r : ℕ, 0 < r → 6 ∣ r →\n    let n := 2 ^ r + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\gcd B_1(2^r+2)=2^{r+2}+8.",
+      "id": "exact-gcd",
+      "lean_fragment": "(chungB1 n P).gcd id = 2 ^ (r + 2) + 8",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9932c2006fda09aa54775a25ab3df548b8e06b4b",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the exact gcd equality for all positive multiples of six using the maximal prime power and the strict central coprime band.",
+      "credit": "Chan-Liang Chung posed Conjecture 5.3 in arXiv:2612.11603v1 §5 p. 11 and gave its Kummer reduction. TrureTuring formalized the shared definitions.",
+      "motivation": "Chung’s Theorem 4.5 determines the gcd of the central coprime coefficients in these rows up to an extra power of 3.",
+      "statement": "Let $P=p^e$ be the largest prime power at most $n$ and put $b(n)=n-P$. Define the finite set\n\n$$\nB_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ b(n)<k<n-b(n),\\ \\gcd(n,k)=1\\right\\}.\n$$\n\nFor every positive integer $r$ divisible by $6$, the conjecture asserts\n$$\n\\gcd B_1(2^r+2)=2^{r+2}+8.\n$$\n\nFor such an $r$, set $n=2^r+2$ and $M=(2^r-1)/9$, so $n=9M+3$. Write $m\\preceq_3 M$ if every base-$3$ digit of $m$ is at most the corresponding digit of $M$, with leading zeros allowed. By Kummer’s theorem, for $1\\le k\\le n-1$ with $\\gcd(n,k)=1$, the condition $\\nu_3\\!\\left(\\binom{n}{k}\\right)=1$ is equivalent to $k=c+9m$ for some $c\\in\\{1,2\\}$ and integer $m\\ge0$ with $m\\preceq_3 M$. Here $\\nu_3$ denotes the $3$-adic valuation. The conjecture is equivalent to the existence of an odd $k$ of this form for each such $r$, with $2<k<2^r$ and $\\gcd(k,2^{r-1}+1)=1$.",
+      "title": "Chung’s Conjecture 5.3 on the central coprime binomial gcd for powers of two plus two"
+    },
+    "zh": {
+      "contribution": "冻结目标用最大素数幂和严格中心带表达每个正的六倍数指数对应的最大公因数等式。",
+      "credit": "Chan-Liang Chung 在 arXiv:2612.11603v1 第 5 节第 11 页提出猜想 5.3 并给出 Kummer 归约。TrureTuring 形式化了共用定义。",
+      "motivation": "Chung 的定理 4.5 将这族行的中心互素二项式系数的最大公因数确定到一个额外的 3 的幂。",
+      "statement": "令 $P=p^e$ 为不超过 $n$ 的最大素数幂，并设 $b(n)=n-P$。定义有限集合\n\n$$\nB_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ b(n)<k<n-b(n),\\ \\gcd(n,k)=1\\right\\}.\n$$\n\n猜想断言，对每个能被 $6$ 整除的正整数 $r$，都有\n$$\n\\gcd B_1(2^r+2)=2^{r+2}+8.\n$$\n\n对这样的 $r$，令 $n=2^r+2$、$M=(2^r-1)/9$，则 $n=9M+3$。记 $m\\preceq_3 M$ 表示 $m$ 的每个三进制数位均不超过 $M$ 的相应数位，允许在前面补零。由 Kummer 定理，对满足 $1\\le k\\le n-1$ 且 $\\gcd(n,k)=1$ 的下标，$\\nu_3\\!\\left(\\binom{n}{k}\\right)=1$ 当且仅当 $k=c+9m$，其中 $c\\in\\{1,2\\}$，$m$ 为满足 $m\\preceq_3 M$ 的非负整数。这里 $\\nu_3$ 表示 $3$ 进赋值。猜想等价于对每个这样的 $r$ 都存在一个具有上述形式的奇数 $k$，且 $2<k<2^r$、$\\gcd(k,2^{r-1}+1)=1$。",
+      "title": "Chung 猜想 5.3（上标为二的幂加二时中心互素二项式系数的最大公因数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-163956-1072-ChungBinomialGcd53",
+  "review_scope": {
+    "boundary_cases": "The exponent must be positive. Both index endpoints are excluded. The empty gcd convention is zero.",
+    "correspondence": {
+      "conclusion": "The gcd of B₁(2^r+2) is exactly 2^(r+2)+8.",
+      "correspondence": "Under the maximality hypothesis, n − (n − P) = P and the eligible integers lie in 0 ≤ k ≤ n. Nat.Coprime gives gcd(n,k)=1, and taking the image then the gcd realizes the source set and its gcd.",
+      "definitions": "Section 1 pp. 2–3 defines the largest prime power, the strict central band, and B₁(n).",
+      "hypotheses": "A positive integer exponent divisible by six determines the row. Every maximal prime-power triple for that row yields the same P.",
+      "reviewer": "site-review-6h37M6uQCo8tofWcEMN6ekHXc4kiHK4moZrNr5ByTok",
+      "scope": "The whole exponent family of Conjecture 5.3. The ternary condition and finite computation are research context.",
+      "source_statement": "Chan-Liang Chung, arXiv:2612.11603v1 §5 p. 11, Conjecture 5.3."
+    },
+    "dependencies": "Mathlib supplies finite sets and arithmetic. The fixed upstream definitions match by definitional equality. Theorem 4.5(i) and Kummer’s theorem supply the written reduction.",
+    "domains": "The natural numbers realize the positive integer exponents, prime powers, bounded indices and nonnegative binomial coefficients of the source.",
+    "nonvacuity": "Every permitted n is at least 66 and admits a largest prime power and a central coprime index. The first row has gcd 264.",
+    "preparer": "site-publication-9932c2006fda09aa54775a25ab3df548b8e06b4b",
+    "reviewer": "site-review-6h37M6uQCo8tofWcEMN6ekHXc4kiHK4moZrNr5ByTok",
+    "source_sha256": "6ec5efe9cf66acb363e7487700f2d8fe71cc7e7fb90846b7d8837d9519b7c5ae",
+    "target_digest": "dc4d915d046049ee2bf179f9cf99f6bcabe487db274fb6df8e7128c33afa790c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chan-Liang Chung"
+    ],
+    "locator": "arXiv:2612.11603v1, §5, printed p. 11, Conjecture 5.3",
+    "path": "README.md",
+    "prior_credit": "Chan-Liang Chung proved the formula up to an extra power of 3 in Theorem 4.5(i). On p. 11 he derived the base-3 digit criterion via Kummer’s theorem and reported a witness k < 3^12 for each positive multiple of 6 up to r = 6000.",
+    "revision": "9932c2006fda09aa54775a25ab3df548b8e06b4b",
+    "sha256": "6ec5efe9cf66acb363e7487700f2d8fe71cc7e7fb90846b7d8837d9519b7c5ae"
+  },
+  "source_digest": "6ec5efe9cf66acb363e7487700f2d8fe71cc7e7fb90846b7d8837d9519b7c5ae",
+  "sources": {
+    "README.md": {
+      "sha256": "6ec5efe9cf66acb363e7487700f2d8fe71cc7e7fb90846b7d8837d9519b7c5ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The largest prime power at most `n`, with its prime base and positive exponent. -/\ndef chungMaxPrimePower (n P p e : ℕ) : Prop :=\n  p.Prime ∧ 0 < e ∧ P = p ^ e ∧ P ≤ n ∧\n    ∀ q f : ℕ, q.Prime → 0 < f → q ^ f ≤ n → q ^ f ≤ P\n\n/-- The binomial coefficients at coprime indices in the strict central band. -/\ndef chungB1 (n P : ℕ) : Finset ℕ :=\n  ((Finset.range (n + 1)).filter fun k =>\n    n - P < k ∧ k < P ∧ n.Coprime k).image (Nat.choose n)\n\n/-- Chung, arXiv:2612.11603v1, Conjecture 5.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 0 < r → 6 ∣ r →\n    let n := 2 ^ r + 2\n    ∀ P p e : ℕ, chungMaxPrimePower n P p e →\n      (chungB1 n P).gcd id = 2 ^ (r + 2) + 8\n",
+    "state": "preparing",
+    "target_digest": "dc4d915d046049ee2bf179f9cf99f6bcabe487db274fb6df8e7128c33afa790c"
+  },
+  "target_id": "proposition"
+}
