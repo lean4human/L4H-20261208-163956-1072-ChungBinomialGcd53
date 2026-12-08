@@ -9,5 +9,33 @@
   "harness_revision": "abebdce16014650a62b105edfc9566425543bd7f",
   "repository": "lean4human/L4H-20261208-163956-1072-ChungBinomialGcd53",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P=p^e$ be the largest prime power at most $n$ and put $b(n)=n-P$. Define the finite set\n\n$$\nB_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ b(n)<k<n-b(n),\\ \\gcd(n,k)=1\\right\\}.\n$$\n\nFor every positive integer $r$ divisible by $6$, the conjecture asserts\n$$\n\\gcd B_1(2^r+2)=2^{r+2}+8.\n$$\n\nFor such an $r$, set $n=2^r+2$ and $M=(2^r-1)/9$, so $n=9M+3$. Write $m\\preceq_3 M$ if every base-$3$ digit of $m$ is at most the corresponding digit of $M$, with leading zeros allowed. By Kummer’s theorem, for $1\\le k\\le n-1$ with $\\gcd(n,k)=1$, the condition $\\nu_3\\!\\left(\\binom{n}{k}\\right)=1$ is equivalent to $k=c+9m$ for some $c\\in\\{1,2\\}$ and integer $m\\ge0$ with $m\\preceq_3 M$. Here $\\nu_3$ denotes the $3$-adic valuation. The conjecture is equivalent to the existence of an odd $k$ of this form for each such $r$, with $2<k<2^r$ and $\\gcd(k,2^{r-1}+1)=1$.",
+          "title": "Chung’s Conjecture 5.3 on the central coprime binomial gcd for powers of two plus two",
+          "value": "Theorem 4.5(i) fixes every other prime exponent of the gcd in these rows. The conjecture asks whether the remaining exponent at $3$ always equals $\\nu_3(n)=1$."
+        },
+        "zh": {
+          "statement": "令 $P=p^e$ 为不超过 $n$ 的最大素数幂，并设 $b(n)=n-P$。定义有限集合\n\n$$\nB_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ b(n)<k<n-b(n),\\ \\gcd(n,k)=1\\right\\}.\n$$\n\n猜想断言，对每个能被 $6$ 整除的正整数 $r$，都有\n$$\n\\gcd B_1(2^r+2)=2^{r+2}+8.\n$$\n\n对这样的 $r$，令 $n=2^r+2$、$M=(2^r-1)/9$，则 $n=9M+3$。记 $m\\preceq_3 M$ 表示 $m$ 的每个三进制数位均不超过 $M$ 的相应数位，允许在前面补零。由 Kummer 定理，对满足 $1\\le k\\le n-1$ 且 $\\gcd(n,k)=1$ 的下标，$\\nu_3\\!\\left(\\binom{n}{k}\\right)=1$ 当且仅当 $k=c+9m$，其中 $c\\in\\{1,2\\}$，$m$ 为满足 $m\\preceq_3 M$ 的非负整数。这里 $\\nu_3$ 表示 $3$ 进赋值。猜想等价于对每个这样的 $r$ 都存在一个具有上述形式的奇数 $k$，且 $2<k<2^r$、$\\gcd(k,2^{r-1}+1)=1$。",
+          "title": "Chung 猜想 5.3（上标为二的幂加二时中心互素二项式系数的最大公因数）",
+          "value": "定理 4.5(i) 确定了这些行的最大公因数在其他素数处的指数。猜想询问剩下的 $3$ 的指数是否总是等于 $\\nu_3(n)=1$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chan-Liang Chung"
+        ],
+        "locator": "arXiv:2612.11603v1, §5, printed p. 11, Conjecture 5.3",
+        "path": "README.md",
+        "prior_credit": "Chan-Liang Chung proved the formula up to an extra power of 3 in Theorem 4.5(i). On p. 11 he derived the base-3 digit criterion via Kummer’s theorem and reported a witness k < 3^12 for each positive multiple of 6 up to r = 6000.",
+        "revision": "9932c2006fda09aa54775a25ab3df548b8e06b4b",
+        "sha256": "6ec5efe9cf66acb363e7487700f2d8fe71cc7e7fb90846b7d8837d9519b7c5ae"
+      },
+      "state": "preparing",
+      "target_digest": "dc4d915d046049ee2bf179f9cf99f6bcabe487db274fb6df8e7128c33afa790c"
+    }
+  }
 }
